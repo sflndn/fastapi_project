@@ -1,33 +1,27 @@
-from pydantic import BaseModel, EmailStr
-from typing import Optional, List
-from models.events import Event
+from beanie import Document
+from pydantic import BaseModel, ConfigDict, EmailStr
+from typing import List, Optional
 
-class User(BaseModel):
+
+class User(Document):
     email: EmailStr
     password: str
-    events: Optional[List[Event]]
+    events: List[str] = []
 
-    class Config:
-        schema_extra = {
+    model_config = ConfigDict(
+        json_schema_extra={
             "example": {
                 "email": "fastapi@packt.com",
-                "username": "strong!!!",
-                "events": [],
+                "password": "strong!!!",
+                "events": []
             }
         }
+    )
 
-class NewUser(User):
-    pass
+    class Settings:
+        name = "users"
+
 
 class UserSignIn(BaseModel):
     email: EmailStr
     password: str
-
-    class Config:
-        schema_extra = {
-            "example": {
-                "email": "fastapi@packt.com",
-                "password": "strong!!!",
-                "events": [],
-            }
-        }
